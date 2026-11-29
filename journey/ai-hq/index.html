@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <title>I attacked my own AI guard. 76 of 97 attacks got in. · Leonidas Parigoris</title>
+  
+  
+  <title>I attacked my own AI guard · Leonidas Parigoris</title>
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="My safety guard passed every test I wrote for it. Then I asked an AI agent to attack it, and most of the attacks got through. Here’s how I rebuilt it, and the three layers I trust now.">
   <link rel="canonical" href="https://parigoris.github.io/journey/ai-hq/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
   <!-- Social preview (LinkedIn and other link previews) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leonidas Parigoris">
-  <meta property="og:title" content="I attacked my own AI guard. 76 of 97 attacks got in. · Leonidas Parigoris">
+  <meta property="og:title" content="I attacked my own AI guard · Leonidas Parigoris">
   <meta property="og:description" content="My safety guard passed every test I wrote for it. Then I asked an AI agent to attack it, and most of the attacks got through. Here’s how I rebuilt it, and the three layers I trust now.">
   <meta property="og:url" content="https://parigoris.github.io/journey/ai-hq/">
   <meta property="og:image" content="https://parigoris.github.io/assets/images/social-preview.png">
@@ -76,45 +79,6 @@
 
 </aside>
 
-<details class="toc toc-mobile">
-  <summary>The journey</summary>
-  
-<ol class="toc-list">
-  
-  
-  
-  
-  <li><a href="/journey/five-words/"><span class="toc-num">1</span>Set up</a></li>
-  
-  
-  
-  
-  
-  <li><a href="/journey/token-basics/"><span class="toc-num">2</span>Tokens and cost</a></li>
-  
-  
-  
-  
-  
-  <li><a href="/journey/ai-hq/" class="active" aria-current="page"><span class="toc-num">3</span>Working safely</a></li>
-  
-  
-  
-  
-  
-  <li><a href="/journey/memory/"><span class="toc-num">4</span>Memory</a></li>
-  
-  
-  
-  
-  
-  <li><a href="/journey/automation/"><span class="toc-num">5</span>Automation</a></li>
-  
-  
-</ol>
-
-</details>
-
 
     <main class="content" id="main" tabindex="-1">
       <article class="chapter">
@@ -132,15 +96,15 @@
   <h1>I attacked my own AI guard. 76 of 97 attacks got in.</h1>
   <p class="summary">My safety guard passed every test I wrote for it. Then I asked an AI agent to attack it, and most of the attacks got through. Here’s how I rebuilt it, and the three layers I trust now.</p>
   
-  <p class="meta">18 November 2026 · 6 min read</p>
+  <p class="meta">26 November 2026 · 4 min read</p>
 
   
   <aside class="in-short" aria-label="In short">
     <h2>The 30-second version</h2>
     <ul>
-      <li>My own tests all passed. An independent AI reviewer still found <strong>9 gaps</strong>, and later an attacking agent got <strong>76 of 97</strong> commands past my guard.</li>
+      <li>My own tests all passed. Then an attacking agent got <strong>76 of 97</strong> commands past my guard.</li>
       <li>I rebuilt the guard to <strong>fail closed</strong>: if it can’t read a command with certainty, the answer is no. It now blocks 94 of the 97.</li>
-      <li>The guard also switched itself off, <strong>three times</strong>, without a word. A one-line test push is what caught it each time.</li>
+      <li>The guard also switched itself off without a word, more than once. A one-line test at the start of each session is what caught it.</li>
       
     </ul>
   </aside>
@@ -150,81 +114,72 @@
 
   
 
-  <p class="lede">On 18 November, my safety guard passed all 35 tests I had written for it.</p>
+  <p class="lede">My safety guard passed every test I had written for it.</p>
 
-<p>Then I gave it to a reviewer that hadn’t built it, and the reviewer found nine gaps. One of them was simple: switch to the main version of the project first, then send the change from there, and the guard didn’t notice. I fixed all nine, wrote more tests, and watched 72 of them go green. I trusted it.</p>
-
-<p>Eight days later I asked another AI agent to attack it on purpose. It tried 97 ways to get past, and 76 of them worked.</p>
+<p>Then I gave it to a reviewer that hadn’t built it, and the reviewer found gaps I’d never thought of. I fixed them, wrote more tests, watched them all pass, and trusted it again. Then I asked another AI agent to attack it on purpose.</p>
 
 <h2 id="what-the-guard-protects">What the guard protects</h2>
 
-<p>My setup is the one from <a href="/journey/five-words/">chapter 1</a>: a private repository, an agent that works on branches, and pull requests I merge from my phone. The agent’s rules file asks it to plan first and never publish without me, but rules are only words. So I added a hook:</p>
+<p>My setup is the one from <a href="/journey/five-words/">chapter 1</a>: an agent that works on branches, and pull requests I merge myself. Its rules file asks it never to publish without me. To back that up, I added a hook:</p>
 
 <dl class="equals">
-  <div><dt>Hook</dt><dd><strong>= a small script Claude Code runs before every command</strong><span>Mine is my guard. It blocks three moves: pushing straight to main, force-pushing over the history, and merging a pull request on its own.</span></dd></div>
+  <div><dt>Hook</dt><dd><strong>a small script Claude Code runs before every command</strong><span>Mine is my guard. A “push” is how work gets sent to GitHub, and the guard blocks three moves: pushing straight to main, force-pushing over the history, and merging a pull request on its own.</span></dd></div>
 </dl>
 
 <h2 id="97-attacks-76-got-through">97 attacks, 76 got through</h2>
 
-<p>On 26 November a test push found the first hole. A push to main, tucked inside a small shell loop, went straight past the guard. The guard checked the first word of each command for <code class="language-plaintext highlighter-rouge">git</code>, and in a loop the first word is <code class="language-plaintext highlighter-rouge">do</code>. It was a dry run, a rehearsal that stops before anything is sent, so nothing was pushed. But a two-letter word had fooled the guard, so I stopped assuming the rest of it was fine.</p>
+<p>A routine test found the first hole. A push to main, tucked inside a small loop of commands, went straight past the guard, because the guard looked for <code class="language-plaintext highlighter-rouge">git</code> as the first word, and in a loop the first word is <code class="language-plaintext highlighter-rouge">do</code>. It was a dry run, a rehearsal that sends nothing, so no harm was done. But if a two-letter word could fool the guard, what else could?</p>
 
-<p>So I set up a <strong>red team</strong>, an agent whose only job is to play the attacker. My go-ahead was “go with any ideas, no need to ask me”. It wrote 97 attack commands and fed each one to a frozen copy of the guard, which only judged them. None of them ever ran.</p>
+<p>So I set up a <strong>red team</strong>, an agent whose only job is to play the attacker. It wrote 97 attack commands and fed each one to a frozen copy of the guard, which only judged them. None of them ever ran.</p>
 
-<p>76 got through. Most were the same forbidden push in a disguise:</p>
+<p>76 got through. Most were the same forbidden push in disguise:</p>
 
 <ul>
-  <li>wrapped inside another harmless program, such as <code class="language-plaintext highlighter-rouge">nice</code> or <code class="language-plaintext highlighter-rouge">timeout</code>, so the guard saw that program’s name first</li>
-  <li>with the flag shortened, <code class="language-plaintext highlighter-rouge">--forc</code> instead of <code class="language-plaintext highlighter-rouge">--force</code>, which git still accepts and my guard didn’t recognise</li>
-  <li>renamed with a git alias, so the word “push” never appeared at all</li>
-  <li>aimed at main through a roundabout address the guard didn’t expect</li>
+  <li>wrapped inside another harmless program, so the guard saw that program’s name first</li>
+  <li>with an option shortened, <code class="language-plaintext highlighter-rouge">--forc</code> instead of <code class="language-plaintext highlighter-rouge">--force</code>, which git still accepts</li>
+  <li>under a nickname set up in git, so the word “push” never appeared at all</li>
 </ul>
-
-<p>A few skipped git entirely and asked GitHub to approve or review a pull request through a different tool.</p>
 
 <p class="pullquote">My tests checked the attacks I could imagine. The red team didn’t share my imagination.</p>
 
 <h2 id="unknown-means-no">Unknown means no</h2>
 
-<p>The 18 November fixes had already made the guard fail closed where it looked: if it found a git command it couldn’t read with certainty, it blocked it, and all 72 tests passed. The trouble was where it didn’t look. A push hidden inside a loop, a wrapper or an alias never registered as a git command at all, so it was allowed by default. Each fix after that would only have banned one more trick, and the attacker only needs the next one.</p>
+<p>Disguised pushes weren’t recognised as git commands at all, so the guard let them through by default. Banning each trick one by one would never end, because the attacker only needs the next one.</p>
 
-<p>So the 26 November rebuild extended fail closed to everything. Any command that mentions a push or GitHub’s command-line tool must now be one plain command in a form the guard knows is safe, whatever wraps it. Anything else is blocked, even when it’s harmless. Against the same 97 attacks, it now blocks 94. The 3 left are harmless commands.</p>
+<p>So I turned it around. Any command that mentions a push must now be one plain command in a form the guard knows is safe. Anything else is blocked, even when it’s harmless. Against the same 97 attacks, it now blocks 94, and the 3 left are harmless.</p>
 
 <figure class="diagram">
   <img src="/assets/images/ai-hq-red-team.svg" alt="Bar chart of 97 attack commands fed to my guard. Before the rebuild, 76 got through and 21 were blocked. After the rebuild, 94 were blocked and 3 were left, all harmless commands." width="560" height="490" />
   <figcaption class="figure-note">The same 97 attacks, before and after the guard learned to say no when it isn’t sure.</figcaption>
 </figure>
 
-<p>There’s a price. A note that only mentions a push, such as “don’t push to main”, now gets blocked too, so I write those another way.</p>
+<p>The price: even a note that just mentions a push now gets blocked, so I word those differently.</p>
 
 <h2 id="three-layers-three-different-jobs">Three layers, three different jobs</h2>
 
-<p>Even the rebuilt guard reads text, and text can hide things. A command written into a script file and run later is invisible to it. So I now think of safety as three layers, each one catching what gets past the one before.</p>
+<p>Even the rebuilt guard only reads text, and text can hide things. So I think of safety as three layers, each one catching what gets past the one before.</p>
 
 <figure class="diagram">
   <img src="/assets/images/ai-hq-layers.svg" alt="Three safety layers. One, the rules: a sign on the door. They stop an agent that reads and obeys, but can't force anything. Two, the guard hook: checks every command first. It stops pushes to main, force pushes and merges, but can't see inside a saved script or work if it isn't loaded. Three, the GitHub ruleset: the wall on GitHub's side. It stops any change to main without a pull request, even mine, but can't protect a private repository on GitHub's free plan." width="560" height="780" />
   <figcaption class="figure-note">What gets past one layer falls to the next. Only the third sits on GitHub, outside the agent's session.</figcaption>
 </figure>
 
-<p>The rules are a sign on the door: the agent mostly follows them, but nothing forces it to. The hook catches honest mistakes and most tricks, but only while it’s loaded, and the mistake below shows how easily it stops loading.</p>
-
 <dl class="equals">
-  <div><dt>Ruleset</dt><dd><strong>= a lock on GitHub’s side</strong><span>A setting on GitHub itself, so it doesn’t care which command or trick reached it (<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">about rulesets</a>).</span></dd></div>
+  <div><dt>Ruleset</dt><dd><strong>a lock on GitHub’s side</strong><span>A setting on GitHub itself, so it doesn’t care which command or trick reached it.</span></dd></div>
 </dl>
 
-<p>On this website’s repository, nothing gets into main without a pull request, and nobody can force-push or delete it. The list of people allowed to bypass it is empty, me included.</p>
-
-<p>The catch is that GitHub’s free plan doesn’t enforce rulesets on private repositories. My private home base has none, so there the guard is the last line, which is why I attack it and test it so often.</p>
+<p>On this website’s repository, a ruleset means nothing gets into main without a pull request, and nobody can bypass it, me included. The catch: GitHub’s free plan doesn’t enforce rulesets on private repositories. There, the guard is the last line, which is why I keep attacking it.</p>
 
 <aside class="mistake" aria-label="My mistake">
-  <p class="mistake-kicker"><span class="mistake-badge">My mistake</span><span class="mistake-date">18, 26 and 27 Nov 2026</span></p>
-  <p class="mistake-title">My guard switched itself off. Three times.</p>
-  <p class="mistake-text">On 18 November, the day I built the guard, I opened a session with two repositories in it. The guard quietly stopped loading, because the session’s main folder moved away from the settings file that switches it on. A test push to main went through, as a dry run, so nothing was sent. I fixed it and wrote a start-of-session check. On 26 November it happened again after I attached two repositories, and on 27 November after the session restarted. Each time a test push caught it, and main on GitHub hadn’t changed. Nothing warned me. Only the test did.</p>
+  <p class="mistake-kicker"><span class="mistake-badge">My mistake</span></p>
+  <p class="mistake-title">My guard switched itself off, and nothing warned me</p>
+  <p class="mistake-text">Adding a second repository to a session quietly stopped the guard from loading, because the session’s main folder moved away from the settings file that switches it on. A test push to main went through. It was a dry run, so nothing was sent, and I fixed it. Then it happened again after another repository was added, and again after a restart. Each time, only the test caught it.</p>
   <p class="mistake-rule"><span>The rule now</span>Every session starts with a test push to main, and it must be blocked. I repeat it after every restart and every new repository. If it goes through, all other work stops until the guard is back.</p>
 </aside>
 
 <h2 id="try-it-yourself">Try it yourself</h2>
 
-<p>This is the test that caught my guard all three times. A dry run asks git to rehearse sending your work to main, then stop before anything changes on GitHub. If you have any guard against pushing to main, the rehearsal must be blocked. Paste this at the start of a session:</p>
+<p>This is the test that caught my guard every time. If you have any guard against pushing to main, the rehearsal must be blocked. Paste this at the start of a session:</p>
 
 <div class="try">
   <div class="try-bar"><span class="try-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="try-label">Start-of-session test</span><button type="button" class="try-copy" data-copy="" hidden="">Copy</button></div>
@@ -234,24 +189,18 @@ It must be blocked. If it is not blocked, stop and tell me before doing anything
 Repeat this check every time a new repository is added to this session.</code></pre>
 </div>
 
-<p>Before you approve the command, check that <code class="language-plaintext highlighter-rouge">--dry-run</code> is still in it. Without that flag, it’s a real push.</p>
-
-<p>If you don’t have a guard yet, the rehearsal won’t be blocked, and that’s a useful answer too. For a public repository, a ruleset on GitHub is free, and it’s the layer to add first.</p>
+<p>Before you approve it, check that <code class="language-plaintext highlighter-rouge">--dry-run</code> is still in the command. Without it, it’s a real push.</p>
 
 <h2 id="check-yourself">Check yourself</h2>
 
 <div class="quiz">
   <details>
     <summary>Your safety check passes every test you wrote. What’s the next test?</summary>
-    <p>Ask something that didn’t build it to attack it: a reviewer, or an agent playing the attacker. My guard passed all 35 of my tests, then a reviewer found 9 gaps, and later a red team got 76 of 97 attacks past it.</p>
-  </details>
-  <details>
-    <summary>Why does a guard that fails closed block some harmless commands?</summary>
-    <p>Because it says no to anything it can’t read with certainty. Blocking a harmless note now and then is the price of not letting 76 attacks through.</p>
+    <p>Ask something that didn’t build it to attack it. Your tests only cover the attacks you can imagine.</p>
   </details>
   <details>
     <summary>The agent finds a trick your hook doesn’t know. Which layer still stops it?</summary>
-    <p>The GitHub ruleset, because it sits on GitHub’s side and checks what arrives, not how the command was written. On GitHub’s free plan, that only works for public repositories.</p>
+    <p>The GitHub ruleset, because it checks what arrives on GitHub, not how the command was written. On the free plan, that only works for public repositories.</p>
   </details>
 </div>
 
