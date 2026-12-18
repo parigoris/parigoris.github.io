@@ -8,14 +8,14 @@
   
   <title>My AI invented a mistake · Leonidas Parigoris</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Every session starts with a blank memory, so mine lives in files. Where a fact was missing, a helper agent filled the gap with a story that never happened, and I published it. Here’s how my files work now.">
+  <meta name="description" content="The four files that give my agent a memory between sessions, the command that writes them, and the rule I added after a helper agent made up a story that I published.">
   <link rel="canonical" href="https://parigoris.github.io/journey/memory/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
   <!-- Social preview (LinkedIn and other link previews) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leonidas Parigoris">
   <meta property="og:title" content="My AI invented a mistake · Leonidas Parigoris">
-  <meta property="og:description" content="Every session starts with a blank memory, so mine lives in files. Where a fact was missing, a helper agent filled the gap with a story that never happened, and I published it. Here’s how my files work now.">
+  <meta property="og:description" content="The four files that give my agent a memory between sessions, the command that writes them, and the rule I added after a helper agent made up a story that I published.">
   <meta property="og:url" content="https://parigoris.github.io/journey/memory/">
   <meta property="og:image" content="https://parigoris.github.io/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -94,20 +94,10 @@
   </ol>
   <p class="chapter-label">Chapter 4 · Memory</p>
   <h1>My AI invented a mistake for me</h1>
-  <p class="summary">Every session starts with a blank memory, so mine lives in files. Where a fact was missing, a helper agent filled the gap with a story that never happened, and I published it. Here’s how my files work now.</p>
+  <p class="summary">The four files that give my agent a memory between sessions, the command that writes them, and the rule I added after a helper agent made up a story that I published.</p>
   
-  <p class="meta">27 November 2026 · 4 min read</p>
+  <p class="meta">27 November 2026 · 3 min read</p>
 
-  
-  <aside class="in-short" aria-label="In short">
-    <h2>The 30-second version</h2>
-    <ul>
-      <li>A session, or a helper agent, only knows what’s in its <strong>context</strong>. When the session ends, that’s gone.</li>
-      <li>Ask an AI to write about something it can’t see, and it tends to fill the gap with something <strong>plausible</strong>. Mine invented a mistake, and it went live on this site.</li>
-      <li>So memory lives in <strong>files in the repository</strong>, and anything a chat remembers about the outside world gets checked again before it’s used.</li>
-      
-    </ul>
-  </aside>
   
 
   
@@ -116,21 +106,15 @@
 
   <p class="lede">I found a mistake on my own website that I had never made.</p>
 
-<p>Chapter 1 had a “My mistake” box that said “I expected Claude to remember yesterday”. It sounded right, because most beginners make that mistake. But nothing like it was in my logs. A helper agent writing the chapter had made up a believable mistake instead of using a real one from my files, and I read it and merged it. It’s gone now.</p>
+<p>Chapter 1 had a “My mistake” box saying “I expected Claude to remember yesterday”. Most beginners do make that mistake, but it wasn’t in my logs. The helper agent writing the chapter never looked at them, so it wrote what usually happens, and I merged it without checking. Now every mistake box on this site comes from my mistakes log or from me.</p>
 
 <h2 id="the-model-only-knows-what-it-can-see">The model only knows what it can see</h2>
 
-<dl class="equals">
-  <div><dt>Context</dt><dd><strong>everything the model can see right now</strong><span>Your messages, the chat so far, and every file it has opened in this session. When the session ends, the context goes with it.</span></dd></div>
-</dl>
-
-<p>A new session knows nothing about yesterday. A helper agent knows even less, because it starts with only the task you hand it. And when you ask an AI to write about something it can’t see, it rarely stops to say so. It writes what usually happens, and what usually happens reads exactly like the truth.</p>
-
-<p>So memory needs two things: the facts must sit where every session will find them, and “it’s in the file” must be the only proof that counts.</p>
+<p>The model’s <strong>context</strong> is everything it can see right now: your messages, the chat so far, and the files opened this session. It disappears when the session ends. A helper agent sees even less, only the task you hand it. Ask an AI about something outside its context and it rarely says so. It writes something plausible, which reads exactly like the truth.</p>
 
 <h2 id="memory-lives-in-files">Memory lives in files</h2>
 
-<p>My main repository has four kinds of memory. Each one answers a question a new session would otherwise have to ask me.</p>
+<p>So my facts sit in files every session can find, and “it’s in the file” is the only proof that counts. My main repository has four kinds, each answering a question a new session would otherwise ask me.</p>
 
 <table>
   <thead>
@@ -164,28 +148,13 @@
   </tbody>
 </table>
 
-<p>The logs are plain files with one line per entry: mistakes and the rules they led to, access I granted or refused, and what I learned. They’re dull to write, and they’re the only reason this site can tell you real stories.</p>
+<p>The logs are plain files, one line per entry: mistakes and the rules they led to, access I granted or refused, and what I learned. They’re dull to write, and they’re the reason this site can tell real stories. <code class="language-plaintext highlighter-rouge">CLAUDE.md</code> tells the agent when to read the others.</p>
 
-<p>The others work because <code class="language-plaintext highlighter-rouge">CLAUDE.md</code> tells the agent when to read them.</p>
+<p>Before I leave a session, I type <code class="language-plaintext highlighter-rouge">/handoff</code>, a command I built that writes the file the next session reads first. If I have to explain anything after that, the handoff failed.</p>
 
-<aside class="mistake" aria-label="My mistake">
-  <p class="mistake-kicker"><span class="mistake-badge">My mistake</span></p>
-  <p class="mistake-title">A helper agent made up my mistake, and I published it</p>
-  <p class="mistake-text">The helper agent never looked at my mistakes log, and I never checked its story against it.</p>
-  <p class="mistake-rule"><span>The rule now</span>Every “My mistake” box comes from my mistakes log, or I confirm it myself. Facts on this site come from my log files, never from what probably happened.</p>
-</aside>
+<h2 id="files-dont-fix-remembering-wrong">Files don’t fix remembering wrong</h2>
 
-<h2 id="a-handoff-is-a-note-to-a-stranger">A handoff is a note to a stranger</h2>
-
-<p>Before I leave a session, I type <code class="language-plaintext highlighter-rouge">/handoff</code>. It’s a command I built that writes one short file: the goal, what’s done, the current state, the next steps, open questions for me, and the files to read first. The next session starts by reading it, and I don’t have to explain anything. That’s the test of a good handoff.</p>
-
-<h2 id="what-a-chat-remembers-goes-stale">What a chat remembers goes stale</h2>
-
-<p>Files fix forgetting, but they can’t fix remembering wrong. My agent once kept adding work to pull requests I had already merged, because in its memory they were still open. The work ended up stranded on branches nobody would merge.</p>
-
-<p>The fix is a habit: anything a chat remembers about the outside world is a snapshot, so my agent checks GitHub again before it acts on it.</p>
-
-<p>The same goes for fixes. One of mine lived only on the session’s temporary computer, so it vanished with the session and I had to make it again. A fix that isn’t in the repository is a fix you’ll make twice.</p>
+<p>My agent once kept adding work to pull requests I had already merged, because in its memory they were still open, so the work ended up stranded on branches nobody would merge. Now anything a chat remembers about the outside world is a snapshot, and my agent checks GitHub again before acting on it. Fixes have to reach the repository too: one of mine lived only on the session’s temporary computer, vanished with it, and I had to make it again.</p>
 
 <h2 id="try-it-yourself">Try it yourself</h2>
 
@@ -201,26 +170,13 @@ Save it on a branch and open a pull request.
 Then give me one line to paste as the first message of the new session.</code></pre>
 </div>
 
-<p>Merge it before you start the new session, or the new session won’t see the file. Then add these lines to your instruction file:</p>
+<p>Merge it before the new session starts, or that session won’t see the file. Then add these lines to your instruction file:</p>
 
 <div class="try">
   <div class="try-bar"><span class="try-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="try-label">Add to CLAUDE.md</span><button type="button" class="try-copy" data-copy="" hidden="">Copy</button></div>
   <pre class="try-code"><code>Keep a mistakes log in logs/mistakes-log.md: one line per real mistake, with the date, what went wrong, why, and the rule that followed.
 Never write that something happened unless it is in a file in this repository or I confirm it. If you can&#39;t find it, say so.
 Before you act on anything you remember about GitHub, such as an open pull request, check it again.</code></pre>
-</div>
-
-<h2 id="check-yourself">Check yourself</h2>
-
-<div class="quiz">
-  <details>
-    <summary>A helper agent drafts a “lessons learned” section for your project. It reads well. What do you check before you use it?</summary>
-    <p>That every event in it is in your files. An agent that can’t see what happened writes what usually happens, and that reads just as well as the truth.</p>
-  </details>
-  <details>
-    <summary>Your chat says a pull request is still open. That was true an hour ago. Can the agent add more work to it?</summary>
-    <p>Only after it checks on GitHub. If you merged it since, the new work lands on a branch nobody will merge.</p>
-  </details>
 </div>
 
 <h2 id="go-deeper">Go deeper</h2>

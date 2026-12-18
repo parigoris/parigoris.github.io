@@ -8,14 +8,14 @@
   
   <title>Why long AI chats get slow · Leonidas Parigoris</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Every message you send makes the AI read the whole chat again. Here’s what that costs, and the four habits I use because of it.">
+  <meta name="description" content="A two-word reply at the end of a long chat costs far more than the same words in a new one. Why, and the four habits I use because of it.">
   <link rel="canonical" href="https://parigoris.github.io/journey/token-basics/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
   <!-- Social preview (LinkedIn and other link previews) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leonidas Parigoris">
   <meta property="og:title" content="Why long AI chats get slow · Leonidas Parigoris">
-  <meta property="og:description" content="Every message you send makes the AI read the whole chat again. Here’s what that costs, and the four habits I use because of it.">
+  <meta property="og:description" content="A two-word reply at the end of a long chat costs far more than the same words in a new one. Why, and the four habits I use because of it.">
   <meta property="og:url" content="https://parigoris.github.io/journey/token-basics/">
   <meta property="og:image" content="https://parigoris.github.io/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -94,46 +94,28 @@
   </ol>
   <p class="chapter-label">Chapter 2 · Tokens and cost</p>
   <h1>Why long AI chats get slow, and the habit that fixes it</h1>
-  <p class="summary">Every message you send makes the AI read the whole chat again. Here’s what that costs, and the four habits I use because of it.</p>
+  <p class="summary">A two-word reply at the end of a long chat costs far more than the same words in a new one. Why, and the four habits I use because of it.</p>
   
-  <p class="meta">26 November 2026 · 4 min read</p>
+  <p class="meta">26 November 2026 · 3 min read</p>
 
-  
-  <aside class="in-short" aria-label="In short">
-    <h2>The 30-second version</h2>
-    <ul>
-      <li>AI tools count text in <strong>tokens</strong>, and every token the AI reads or writes counts against your plan’s usage limit.</li>
-      <li>Each new message makes the AI <strong>re-read the whole chat</strong>, so the cost grows with the chat, not with your message.</li>
-      <li>The biggest win is free: <strong>one chat per task</strong>, with the important bits saved to a file in between.</li>
-      
-    </ul>
-  </aside>
   
 
   
 
   
 
-  <p class="lede">I gave my agent a rule: when a session gets long or mixes unrelated topics, warn me and suggest a fresh one.</p>
+  <p class="lede">Automatic reminders kept telling my agent its work wasn't saved to GitHub. They were wrong, and each time it answered with its full status report. Both copies stayed in the chat, and every message after that paid to read them again.</p>
 
-<p>The reason is that every message makes the AI re-read the whole chat. A long chat doesn’t break. Each reply just gets slower and takes a bigger bite out of my usage limit, so a quick “looks good” at the end of a long day costs far more than the same words in a new chat.</p>
-
-<h2 id="what-a-message-actually-costs">What a message actually costs</h2>
-
-<dl class="equals">
-  <div><dt>Token</dt><dd><strong>a small chunk of text, often part of a word</strong><span>AI models read and write in tokens, and that is what your usage counts.</span></dd></div>
-</dl>
+<p>AI tools count text in <strong>tokens</strong>, small chunks of text, often part of a word. Reading and writing both count against your plan’s usage limit, and when you reach it, work pauses.</p>
 
 <div class="tokens" role="img" aria-label="The phrase ‘Looks good to me.’ cut into five chunks: Looks, good, to, me, full stop.">
   <span>Looks</span><span>␣good</span><span>␣to</span><span>␣me</span><span>.</span>
 </div>
-<p class="figure-note">Roughly how a short phrase gets cut up (␣ marks a space). The exact split depends on the model.</p>
-
-<p>Tokens count both ways: for what the AI reads and for what it writes. I don’t pay extra for them: work simply pauses when I reach my plan’s limit, and every token moves me closer to it.</p>
+<p class="figure-note">Roughly how a phrase is cut up (␣ marks a space). The split depends on the model.</p>
 
 <h2 id="every-message-carries-the-whole-chat">Every message carries the whole chat</h2>
 
-<p>The model has no memory between messages. So each time you press send, Claude Code sends it the <strong>entire conversation</strong> again: every earlier message, every file it opened, every result it got back.</p>
+<p>The model has no memory between messages. Each time you press send, Claude Code sends it the <strong>entire conversation</strong> again: every earlier message, file and result. A long chat doesn’t break; each reply just gets slower and takes a bigger bite of your limit.</p>
 
 <figure class="pile" data-context-pile="">
   <figcaption class="pile-head">
@@ -173,56 +155,38 @@
 </figure>
 <script src="/assets/js/context-pile.js" defer=""></script>
 
-<p>In this made-up example, more than half of what the long chat re-reads belongs to tasks that were already finished, and adds nothing to the answer.</p>
+<p>In this made-up example, more than half of what the long chat re-reads belongs to finished tasks.</p>
 
-<h2 id="what-i-changed">What I changed</h2>
+<h2 id="what-i-do-now">What I do now</h2>
 
 <div class="habits">
   <section class="habit-group">
     <ol class="habit-list">
-      <li><strong>One chat per task.</strong> When you switch to something unrelated, start fresh. In Claude Code, <code>/clear</code> does it. Answers often get sharper too, because the AI isn’t wading through old topics.</li>
-      <li><strong>Save what matters to a file before you leave.</strong> A fresh chat remembers nothing, so starting over only works if nothing gets lost. My <code>/handoff</code> command does this (<a href="/journey/memory/">chapter 4</a> shows the file).</li>
-      <li><strong>Send noisy work to a helper.</strong> Test runs and big searches fill a chat fast. A <em>subagent</em>, a helper AI with its own space, can do that work and hand back a short summary. It still uses your limit, but its mess stays out of your main chat.</li>
+      <li><strong>One chat per task.</strong> When you switch to something unrelated, start fresh with <code>/clear</code>. Answers often get sharper too.</li>
+      <li><strong>Save what matters to a file before you leave.</strong> A fresh chat remembers nothing. My <code>/handoff</code> command does the saving (<a href="/journey/memory/">chapter 4</a> shows the file).</li>
+      <li><strong>Send noisy work to a helper.</strong> A <em>subagent</em>, a helper AI with its own space, can take test runs and big searches and hand back a short summary. It still uses your limit, but its mess stays out of your main chat.</li>
       <li><strong>Keep the instruction file short.</strong> Claude Code reads <code>CLAUDE.md</code> at the start of every session, so every line is paid for every time. Anthropic suggests under 200 lines.</li>
     </ol>
   </section>
 </div>
 
-<aside class="mistake" aria-label="My mistake">
-  <p class="mistake-kicker"><span class="mistake-badge">My mistake</span></p>
-  <p class="mistake-title">My agent sent me the same long message twice</p>
-  <p class="mistake-text">Automatic reminders kept telling my agent that its work wasn’t saved to GitHub. They were wrong, but each time, it answered with the full status message, so I read the same thing twice, and both copies stayed in the chat to be re-read with every message after.</p>
-  <p class="mistake-rule"><span>The rule now</span>Answer a false alarm in one line, or not at all. Every extra word is re-read for the rest of the chat.</p>
-</aside>
+<p>My agent also answers false alarms in one line now, or not at all, and warns me when a session gets long or drifts between topics.</p>
 
 <h2 id="try-it-yourself">Try it yourself</h2>
 
-<p>See what’s taking up space in your chat right now:</p>
+<p>See what’s taking up space in your chat right now, then run it again near the end of a long chat and compare:</p>
 
 <div class="try">
   <div class="try-bar"><span class="try-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="try-label">Type this in Claude Code</span><button type="button" class="try-copy" data-copy="" hidden="">Copy</button></div>
   <pre class="try-code"><code>/context</code></pre>
 </div>
 
-<p>Run it again near the end of a long chat and compare. Then paste this into your instruction file, so the agent does the remembering for you:</p>
+<p>Then paste this into your instruction file:</p>
 
 <div class="try">
   <div class="try-bar"><span class="try-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="try-label">Add to CLAUDE.md</span><button type="button" class="try-copy" data-copy="" hidden="">Copy</button></div>
   <pre class="try-code"><code>When this session gets long or mixes unrelated topics, warn me.
 Before I start a new session, save decisions and next steps to a file.</code></pre>
-</div>
-
-<h2 id="check-yourself">Check yourself</h2>
-
-<div class="quiz">
-  <details>
-    <summary>You’ve spent two hours on your website in one chat. Now you need help with an email. What’s the cheapest move?</summary>
-    <p>Save any website decisions to a file, then start a fresh chat for the email. It won’t carry two hours of website talk.</p>
-  </details>
-  <details>
-    <summary>You hand a big search to a subagent. Is it free?</summary>
-    <p>No. It still uses your limit. What you save is room in your main chat, which gets a short summary instead of the whole search.</p>
-  </details>
 </div>
 
 <h2 id="go-deeper">Go deeper</h2>
